@@ -1,0 +1,7 @@
+docs/
+report/
+
+app/node_modules/
+app/.env
+
+docker-compose.vds.yml

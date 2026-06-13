@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Energy IS Incidents</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Объект энергетики</p>
+        <h1>Управление инцидентами ИБ</h1>
+      </div>
+      <div class="session">
+        <span id="userBadge">Не авторизован</span>
+        <button id="logoutButton" class="ghost hidden">Выйти</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="loginPanel" class="card narrow">
+        <h2>Вход в систему</h2>
+        <p>Тестовые учетные записи используют пароль <code>Password123!</code>.</p>
+        <form id="loginForm" class="stack">
+          <label>Email <input name="email" type="email" value="admin@energy.local" required /></label>
+          <label>Пароль <input name="password" type="password" value="Password123!" required /></label>
+          <button type="submit">Войти</button>
+        </form>
+        <p class="hint">Роли: admin@energy.local, analyst@energy.local, reporter@energy.local.</p>
+      </section>
+
+      <section id="appPanel" class="hidden grid">
+        <aside class="card stats">
+          <h2>Показатели</h2>
+          <div id="stats"></div>
+        </aside>
+
+        <section class="card wide">
+          <div class="toolbar">
+            <h2>Инциденты</h2>
+            <div>
+              <input id="searchInput" placeholder="Поиск" />
+              <select id="statusFilter">
+                <option value="">Все статусы</option>
+                <option>NEW</option>
+                <option>IN_PROGRESS</option>
+                <option>CONTAINED</option>
+                <option>RESOLVED</option>
+                <option>CLOSED</option>
+              </select>
+            </div>
+          </div>
+          <div class="tableWrap">
+            <table>
+              <thead>
+                <tr><th>ID</th><th>Название</th><th>Объект</th><th>Критичность</th><th>Статус</th><th>Ответственный</th></tr>
+              </thead>
+              <tbody id="incidentRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="detailPanel" class="card wide hidden">
+          <div class="toolbar">
+            <h2>Карточка инцидента</h2>
+            <button id="closeDetailButton" class="ghost">Закрыть</button>
+          </div>
+          <div id="incidentDetail" class="detail"></div>
+          <form id="statusForm" class="inlineForm hidden">
+            <label>Новый статус <select name="status"><option>IN_PROGRESS</option><option>CONTAINED</option><option>RESOLVED</option><option>CLOSED</option></select></label>
+            <button type="submit">Обновить статус</button>
+          </form>
+          <form id="commentForm" class="stack">
+            <label>Комментарий <textarea name="comment" minlength="3" maxlength="1000" required></textarea></label>
+            <button type="submit">Добавить комментарий</button>
+          </form>
+          <div id="commentRows" class="comments"></div>
+        </section>
+
+        <section class="card">
+          <h2>Новый инцидент</h2>
+          <form id="incidentForm" class="stack">
+            <label>Название <input name="title" required minlength="5" /></label>
+            <label>Описание <textarea name="description" required minlength="10"></textarea></label>
+            <label>Тип <select name="incidentType"><option>UNAUTHORIZED_ACCESS</option><option>SCADA_ANOMALY</option><option>NETWORK_ATTACK</option><option>MALWARE</option><option>POLICY_VIOLATION</option><option>OTHER</option></select></label>
+            <label>Критичность <select name="severity"><option>LOW</option><option>MEDIUM</option><option>HIGH</option><option>CRITICAL</option></select></label>
+            <label>Объект <select name="energyObjectId" id="objectSelect"></select></label>
+            <label>Время обнаружения <input name="detectedAt" type="datetime-local" required /></label>
+            <button type="submit">Зарегистрировать</button>
+          </form>
+        </section>
+
+        <section id="adminPanel" class="card hidden">
+          <h2>Журнал действий</h2>
+          <div id="auditRows" class="audit"></div>
+        </section>
+      </section>
+    </main>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
